@@ -1,0 +1,27 @@
+{
+  "replication": {
+    "wal_archive_dir": "/wal_archive",
+    "replication_slot": "wal_changes_slot",
+    "publication_name": "pub",
+    "max_workers": 4
+  },
+  "source": {
+    "host": "localhost",
+    "port": 5432,
+    "user": "postgres",
+    "password": "YOUR_PASSWORD_HERE",
+    "database": "master_db",
+    "tables": ["host"]
+  },
+  "target": {
+    "host": "localhost",
+    "port": 5432,
+    "user": "postgres",
+    "password": "YOUR_PASSWORD_HERE",
+    "database": "slave_db",
+    "tables_mapping": {
+      "host": "host",
+      "users": "host_history"
+    }
+  }
+}
